@@ -39,6 +39,10 @@ if (!/[.!?]$/.test(LINE)) fail('line must end with a sentence terminator');
 // be no other sentence-ending punctuation inside the line.
 const body = LINE.replace(/[.!?]$/, '');
 if (/[.!?]/.test(body)) fail('line must be a single sentence');
+// No doubled spaces: a clean single line has single spacing throughout.
+if (LINE.includes('  ')) fail('line must not contain doubled spaces');
+// A sentence starts with a capital letter.
+if (!/^[A-Z]/.test(LINE)) fail('line must start with a capital letter');
 
 mkdirSync(OUT_DIR, { recursive: true });
 writeFileSync(TARGET, LINE, 'utf8');
